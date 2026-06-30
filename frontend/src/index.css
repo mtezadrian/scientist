@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme (default) */
+:root {
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c3d66;
+
+  --color-secondary-50: #f5f3ff;
+  --color-secondary-100: #ede9fe;
+  --color-secondary-500: #a855f7;
+  --color-secondary-600: #9333ea;
+  --color-secondary-700: #7e22ce;
+}
+
+/* Dark theme */
+.dark {
+  --color-primary-50: #0c1e2e;
+  --color-primary-100: #0f2942;
+  --color-primary-200: #1a3a52;
+  --color-primary-300: #2d5a7b;
+  --color-primary-400: #3d7ba8;
+  --color-primary-500: #4a9fd8;
+  --color-primary-600: #5cb3ff;
+  --color-primary-700: #7dc3ff;
+  --color-primary-800: #9ed5ff;
+  --color-primary-900: #c5e4ff;
+
+  --color-secondary-50: #2e1a47;
+  --color-secondary-100: #3f2563;
+  --color-secondary-500: #c084fc;
+  --color-secondary-600: #d8b4fe;
+  --color-secondary-700: #e9d5ff;
+}
+
+@layer components {
+  .tab-button {
+    @apply px-6 py-2 font-semibold text-sm transition-all duration-300 relative;
+    @apply text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400;
+  }
+
+  .tab-button.active {
+    @apply text-primary-600 dark:text-primary-400 font-bold;
+  }
+
+  .tab-button::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-1 bg-primary-500 dark:bg-primary-400 transition-all duration-300;
+  }
+
+  .tab-button.active::after {
+    @apply w-full;
+  }
+
+  .tab-panel {
+    @apply p-8 bg-white dark:bg-gray-900 rounded-lg shadow-md;
+  }
+
+  .tab-content h1 {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-4;
+  }
+
+  .tab-content .tab-copy {
+    @apply text-gray-700 dark:text-gray-300 leading-relaxed;
+  }
+}

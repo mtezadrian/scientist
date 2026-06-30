@@ -5,6 +5,8 @@ COPY package*.json ./
 COPY index.html ./
 COPY src ./src
 COPY vite.config.js ./
+COPY tailwind.config.js ./
+COPY postcss.config.js ./
 # use npm install because package-lock.json may be absent in scaffold
 RUN npm install && npm run build
 
